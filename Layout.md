@@ -76,3 +76,9 @@ fn main() {
     app.run().unwrap();
 }
 ```
+These methods are namely:
+- above_of
+- below_of
+- right_of
+- left_of
+- center_of
