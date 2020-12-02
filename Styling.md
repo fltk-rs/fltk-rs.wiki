@@ -49,6 +49,9 @@ fn main() {
     app.run().unwrap();
 }
 ```
+
+![counter](https://github.com/MoAlyousef/fltk-rs/blob/master/screenshots/counter.jpg)
+
 Widgets also support showing images within them, which is discussed more in the Images section.
 
 ### Global styling
@@ -107,6 +110,9 @@ fn main() {
     app.run().unwrap();
 }
 ```
+
+![draw](https://user-images.githubusercontent.com/37966791/100938232-62956a80-3505-11eb-888f-ffe655e7aadc.jpg)
+
 The draw() method also supports drawing images inside of widgets as will be seen in the next section.
 
 
