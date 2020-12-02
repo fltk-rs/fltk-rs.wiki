@@ -48,6 +48,8 @@ fn main() {
 ```
 In which case we don't even need the size of the buttons.
 
+![image](https://user-images.githubusercontent.com/37966791/100937983-ef8bf400-3504-11eb-9da1-09c5ac1aade4.png)
+
 ### Relative positioning
 The WidgetExt trait offers several constructor methods which allow us to construct widgets relative to other widgets size and position. This is similar to Qml's anchoring.
 ```rust
@@ -76,6 +78,7 @@ fn main() {
     app.run().unwrap();
 }
 ```
+![counter](https://github.com/MoAlyousef/fltk-rs/blob/master/screenshots/counter.jpg)
 These methods are namely:
 - above_of()
 - below_of()
