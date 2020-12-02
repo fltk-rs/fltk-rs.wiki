@@ -36,5 +36,16 @@ Another thing to notice is the initialization of the button which basically has 
 
 The button also implements the ButtonExt trait, which offers some helpful methods like setting shortcuts to trigger our button among other methods.
 
+Constructing widgets can also be done using a builder pattern:
+```rust
+let but1 = Button::new(10, 10, 80, 40, "Button 1");
+// OR
+let but1 = Button::default()
+    .with_pos(10, 10)
+    .with_size(80, 40)
+    .with_label("Button 1");
+```
+Which basically have the same effect.
+
 As it stands, our application shows a window with a button, the button is clickable but does nothing!
 So lets add some action in there in the next page! 
