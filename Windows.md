@@ -15,6 +15,9 @@ fn main() {
     app.run().unwrap();
 }
 ```
+
+![img1](https://user-images.githubusercontent.com/37966791/100937363-f82ffa80-3503-11eb-8f3a-9afe34bdad59.jpg)
+
 The new() call takes 5 parameters:
 - `x` which is the horizontal distance from the left of the screen.
 - `y` which is the vertical distance from the top of the screen.
@@ -40,6 +43,8 @@ fn main() {
     app.run().unwrap();
 }
 ```
+![embed](https://user-images.githubusercontent.com/37966791/100937446-139b0580-3504-11eb-8738-1e4161175d0b.jpg)
+
 Here the 2nd window, my_window2, is embedded inside the 1st window, my_window. We've given it the color black so it appears to us. Notice that its parent is the first window. Creating the 2nd window outside of the parent will basically create 2 separate windows, and will require a call to show():
 ```rust
 use fltk::*;
@@ -56,7 +61,11 @@ fn main() {
 }
 ```
 
-Windows can also be borderless using the my_window.set_border(false) method. The set_border(bool) method is part of the WindowExt trait, implemented by all window types in FLTK, in addition to the WidgetExt and GroupExt traits.
+Windows can also be borderless using the my_window.set_border(false) method.
+
+![image](https://user-images.githubusercontent.com/37966791/100937639-565cdd80-3504-11eb-8cf6-e135243c38b0.png)
+
+The set_border(bool) method is part of the WindowExt trait, implemented by all window types in FLTK, in addition to the WidgetExt and GroupExt traits.
 The list of traits can be found in the prelude module of the crate:
 
 [docs](https://docs.rs/fltk/*/fltk/prelude/index.html)
