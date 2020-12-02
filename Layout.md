@@ -1,0 +1,78 @@
+FLTK offers little in terms of layout, in the sense that there is no auto-layouts or flex boxes etc.
+What little layout fltk has, can be summarized in 2 forms:
+- Packs
+- Widget relative positioning.
+
+### Packs
+Packs are widgets in the group module which also implement the GroupExt trait. There are 2 forms of packs, Vertical and Horizontal packs, Vertical being the default.
+```rust
+use fltk::*;
+
+fn main() {
+    let app = app::App::default();
+    
+    let mut my_window = window::Window::new(100, 100, 400, 300, "My Window");
+    let mut hpack = group::Pack::new(0, 200, 400, 100, "");
+    hpack.set_type(group::PackType::Horizontal);
+    hpack.set_spacing(30);
+    let _but1 = button::Button::default().with_size(80, 40).with_label("Button1");
+    let _but2 = button::Button::default().with_size(80, 40).with_label("Button2");
+    hpack.end();
+    my_window.end();
+    my_window.show();
+
+    app.run().unwrap();
+}
+```
+This creates a pack widget inside the window, and fills it with 2 buttons. Notice that the x and y coordinates are no longer needed for the buttons. You can also embed packs inside packs like in the calculator example in the repo. 
+You can also use the Pack::auto_layout() method:
+```rust
+use fltk::*;
+
+fn main() {
+    let app = app::App::default();
+    
+    let mut my_window = window::Window::new(100, 100, 400, 300, "My Window");
+    let mut hpack = group::Pack::new(0, 200, 400, 100, "");
+    hpack.set_type(group::PackType::Horizontal);
+    hpack.set_spacing(30);
+    let _but1 = button::Button::default().with_label("Button1");
+    let _but2 = button::Button::default().with_label("Button2");
+    hpack.end();
+    hpack.auto_layout();
+    my_window.end();
+    my_window.show();
+
+    app.run().unwrap();
+}
+```
+In which case we don't even need the size of the buttons.
+
+### Relative positioning
+The WidgetExt trait offers several constructor methods which allow us to construct widgets relative to other widgets size and position. This is similar to Qml's anchoring.
+```rust
+use fltk::*;
+
+fn main() {
+    let app = app::App::default();
+    let mut wind = window::Window::default()
+        .with_size(160, 200)
+        .center_screen()
+        .with_label("Counter");
+    let mut frame = frame::Frame::default()
+        .with_size(100, 40)
+        .center_of(&wind)
+        .with_label("0");
+    let mut but_inc = button::Button::default()
+        .size_of(&frame)
+        .above_of(&frame, 0)
+        .with_label("+");
+    let mut but_dec = button::Button::default()
+        .size_of(&frame)
+        .below_of(&frame, 0)
+        .with_label("-");
+    wind.end();
+    wind.show();
+    app.run().unwrap();
+}
+```
