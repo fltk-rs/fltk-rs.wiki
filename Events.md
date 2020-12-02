@@ -34,7 +34,7 @@ fn main() {
 ```
 The set_callback() methods have default triggers varying by the type of the widget. For buttons it's clicking or pressing enter when the button has focus.
 This can be changed using the set_trigger() method. For buttons this might not make much sense, however for input widgets, the trigger can be set to "CallbackTrigger::Changed" and this will cause changes in the input widget to trigger the callback.
-```
+```rust
 let mut inp = input::Input::new(/* params */);
 inp.set_trigger(CallbackTrigger::Changed);
 inp.set_callback2(|i| println!("my current value is: {}", i.value());
