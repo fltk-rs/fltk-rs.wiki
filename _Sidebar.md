@@ -5,3 +5,5 @@
     - [Widgets](https://github.com/MoAlyousef/fltk-rs/wiki/Widgets)
     - [Events](https://github.com/MoAlyousef/fltk-rs/wiki/Events)
     - [Layouts](https://github.com/MoAlyousef/fltk-rs/wiki/Layouts)
+    - [Styling](https://github.com/MoAlyousef/fltk-rs/wiki/Styling)
+    - [Images](https://github.com/MoAlyousef/fltk-rs/wiki/Images)
