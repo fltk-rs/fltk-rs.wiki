@@ -7,3 +7,18 @@ The library itself is written in C++98, which is highly-portable. This crate is 
 
 The library has a minimalist architecture, and would be familiar to developers used to Object-Oriented gui libraries. The wrapper itself follows the same model which simplifies the documentation, since method names are identical or similar to their C++ equivalents. This makes referring the FLTK C++ documentation quite simpler since the methods basically map to each other.
 
+```c++
+int main() {
+    auto wind = new Fl_Window(100, 100, 400, 300, "My Window");
+    wind->end();
+    wind->show();
+}
+```
+maps to:
+```rust
+fn main() {
+    let wind = window::Window::new(100, 100, 400, 300, "My Window");
+    wind.end();
+    wind.show();
+}
+```
