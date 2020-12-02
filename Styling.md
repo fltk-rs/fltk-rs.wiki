@@ -1,0 +1,112 @@
+FLTK has a lot to offer in terms of styling applications.
+
+### WidgetExt
+Most of the WidgetExt trait is related to modifying the frame type, label type, widget color, text color, text font and text size.
+These all have setters and getters which can be found [here](https://docs.rs/fltk/*/fltk/prelude/trait.WidgetExt.html).
+
+An example of this:
+```rust
+use fltk::{app, button::*, frame::*, window::*};
+
+fn main() {
+    let app = app::App::default();
+
+    let mut wind = Window::default()
+        .with_size(160, 200)
+        .center_screen()
+        .with_label("Counter");
+    let mut frame = Frame::default()
+        .with_size(100, 40)
+        .center_of(&wind)
+        .with_label("0");
+    frame.set_label_size(20);
+    let mut but_inc = Button::default()
+        .size_of(&frame)
+        .above_of(&frame, 0)
+        .with_label("+");
+    let mut but_dec = Button::default()
+        .size_of(&frame)
+        .below_of(&frame, 0)
+        .with_label("-");
+    wind.make_resizable(true);
+    wind.end();
+    wind.show(); 
+
+    // Theming
+    wind.set_color(Color::from_u32(0xffebee));
+    but_inc.set_color(Color::from_u32(0x304FFE));
+    but_inc.set_selection_color(Color::Green);
+    but_inc.set_label_size(20);
+    but_inc.set_frame(FrameType::RFlatBox);
+    but_inc.set_label_color(Color::White);
+    but_dec.set_color(Color::from_u32(0x2962FF));
+    but_dec.set_selection_color(Color::Red);
+    but_dec.set_frame(FrameType::RFlatBox);
+    but_dec.set_label_size(20);
+    but_dec.set_label_color(Color::White);
+    // End theming
+
+    app.run().unwrap();
+}
+```
+Widgets also support showing images within them, which is discussed more in the Images section.
+
+### Global styling
+These can be found in the app module. Starting from changing the app's scheme:
+```rust
+use fltk::*;
+let app = app::App::default().with_scheme(app::Scheme::Plastic);
+```
+To setting the app's background color, default font, default frame type and whether to show focus on widgets.
+```rust
+    use fltk::*;
+    let app = app::App::default();
+
+    // global theming
+    let (r, g, b) = utils::hex2rgb(0xfafdf3);
+    app::set_color(r, g, b);
+    app::set_font(Font::Courier);
+    app::set_frame_type(FrameType::RFlatBox);
+    app::set_visible_focus(false);
+```
+
+### Custom Drawing
+FLTK also offers drawing primitives which makes giving a widget a custom appearance quite easy. This is done using the draw() method which takes a closure. Obviously there is a draw2() method where the closure also refers to the widget itself. Lets draw our own button, even though FLTK offers a ShadowFrame FrameType, let's create our own:
+```rust
+use fltk::*;
+
+fn main() {
+    let app = app::App::default();
+    app::set_color(255, 255, 255); // white
+    let mut my_window = window::Window::new(100, 100, 400, 300, "My Window");
+
+    let mut but = button::Button::default()
+        .with_pos(160, 210)
+        .with_size(80, 40)
+        .with_label("Button1");
+
+    but.draw2(|b| {
+        draw::set_draw_color(Color::Gray0);
+        draw::draw_rectf(b.x() + 2, b.y() + 2, b.width(), b.height());
+        draw::set_draw_color(Color::from_u32(0xF5F5DC));
+        draw::draw_rectf(b.x(), b.y(), b.width(), b.height());
+        draw::set_draw_color(Color::Black);
+        draw::draw_text2(
+            &b.label(),
+            b.x(),
+            b.y(),
+            b.width(),
+            b.height(),
+            Align::Center,
+        );
+    });
+
+    my_window.end();
+    my_window.show();
+
+    app.run().unwrap();
+}
+```
+The draw() method also supports drawing images inside of widgets.
+
+
