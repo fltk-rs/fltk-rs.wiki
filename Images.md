@@ -43,3 +43,5 @@ Or via WidgetExt::draw() method:
         image.draw(f.x(), f.y(), f.width(), f.height());
     });
 ```
+
+![svg](https://github.com/MoAlyousef/fltk-rs/blob/master/screenshots/hello.jpg)
