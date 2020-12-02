@@ -78,7 +78,11 @@ fn main() {
     app.run().unwrap();
 }
 ```
+
 ![counter](https://github.com/MoAlyousef/fltk-rs/blob/master/screenshots/counter.jpg)
+
+(With some skipped theming)
+
 These methods are namely:
 - above_of()
 - below_of()
