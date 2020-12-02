@@ -77,8 +77,9 @@ fn main() {
 }
 ```
 These methods are namely:
-- above_of
-- below_of
-- right_of
-- left_of
-- center_of
+- above_of()
+- below_of()
+- right_of()
+- left_of()
+- center_of()
+- size_of()
