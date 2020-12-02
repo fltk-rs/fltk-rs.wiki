@@ -107,6 +107,6 @@ fn main() {
     app.run().unwrap();
 }
 ```
-The draw() method also supports drawing images inside of widgets.
+The draw() method also supports drawing images inside of widgets as will be seen in the next section.
 
 
