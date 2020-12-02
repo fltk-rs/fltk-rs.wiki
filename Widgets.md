@@ -14,6 +14,8 @@ fn main() {
     app.run().unwrap();
 }
 ```
+![image](https://user-images.githubusercontent.com/37966791/100937814-adfb4900-3504-11eb-8a6b-f42a4fb4e470.png)
+
 Notice that the button's parent is my_window since it's created between the implicit begin() and end() calls.
 Another way to add a widget is using the add(widget) method that's offered by widgets implementing the GroupExt trait:
 ```rust
