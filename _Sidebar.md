@@ -7,3 +7,4 @@
     - [Layouts](https://github.com/MoAlyousef/fltk-rs/wiki/Layouts)
     - [Styling](https://github.com/MoAlyousef/fltk-rs/wiki/Styling)
     - [Images](https://github.com/MoAlyousef/fltk-rs/wiki/Images)
+    - [Fluid](https://github.com/MoAlyousef/fltk-rs/wiki/Fluid)
