@@ -130,7 +130,7 @@ fn main() {
         .center_of(&win)
         .with_align(Align::Top | Align::Inside);
 
-    frame.set_frame(FrameType::EngraveBox);
+    frame.set_frame(FrameType::EngravedBox);
 
     let mut but = button::Button::default()
         .with_size(80, 40)
