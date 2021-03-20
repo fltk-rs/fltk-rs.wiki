@@ -164,5 +164,3 @@ The sent i32 signal can be created on the fly, or added to a const local or glob
 #### Disadvantages:
 - The signal can only be handled in a widget's handle method.
 - The signal is inaccessible within the event loop (for that, you might want to use WidgetExt::emit or channels described previously in this page). 
-- The value sent should also not conflict with an existing enums::Event value
-- The value should not be fmt::Debug printed (`println!("{:?}", ev)`).
