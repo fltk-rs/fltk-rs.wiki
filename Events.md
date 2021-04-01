@@ -114,52 +114,90 @@ fn main() {
 ```
 
 ### Creating our own events
-FLTK recognizes 29 events which are listed in enums::Event. However it allows us to create our own events using the app::handle(i32, window) call. The handle function takes an arbitrary i32 value as a signal, which can be handled within another widget's handle() method, the other widget needs to be within the window that was passed to app::handle.
-In the following example, we create a window with a frame and a button. The button's callback sends a CHANGE_FRAME Event through the app::handle function. The CHANGE_FRAME signal is queried in the frame's handle method.
+FLTK recognizes 29 events which are listed in enums::Event. However it allows us to create our own events using the app::handle(impl Into<i32>, window) call. The handle function takes an arbitrary i32 (> 30) value as a signal, ideally the values should be predefined, which can be handled within another widget's handle() method, the other widget needs to be within the window that was passed to app::handle.
+In the following example, we create a window with a frame and a button. The button's callback sends a CHANGED Event through the app::handle_main function. The CHANGED signal is queried in the frame's handle method.
 ```rust
-use fltk::*;
+use fltk::{app, button::*, frame::*, group::*, window::*};
+use std::cell::RefCell;
+use std::rc::Rc;
 
-const CHANGE_FRAME:i32 = 100;
+pub struct MyEvent;
 
-fn main() {
+impl MyEvent {
+    const CHANGED: i32 = 40;
+}
+
+#[derive(Clone)]
+pub struct Counter {
+    count: Rc<RefCell<i32>>,
+}
+
+impl Counter {
+    pub fn new(val: i32) -> Self {
+        Counter {
+            count: Rc::from(RefCell::from(val)),
+        }
+    }
+
+    pub fn increment(&mut self) {
+        *self.count.borrow_mut() += 1;
+        app::handle_main(MyEvent::CHANGED).unwrap();
+    }
+
+    pub fn decrement(&mut self) {
+        *self.count.borrow_mut() -= 1;
+        app::handle_main(MyEvent::CHANGED).unwrap();
+    }
+
+    pub fn value(&self) -> i32 {
+        *self.count.borrow()
+    }
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
     let app = app::App::default();
-    let mut win = window::Window::default().with_size(600, 400);
+    let counter = Counter::new(0);
+    let mut wind = Window::default().with_size(160, 200).with_label("Counter");
+    let mut pack = Pack::default().with_size(120, 140).center_of(&wind);
+    pack.set_spacing(10);
+    let mut but_inc = Button::default().with_size(0, 40).with_label("+");
+    let mut frame = Frame::default()
+        .with_size(0, 40)
+        .with_label(&counter.clone().value().to_string());
+    let mut but_dec = Button::default().with_size(0, 40).with_label("-");
+    pack.end();
+    wind.end();
+    wind.show();
 
-    let mut frame = frame::Frame::default()
-        .with_size(400, 300)
-        .center_of(&win)
-        .with_align(Align::Top | Align::Inside);
+    but_inc.set_callback({
+        let mut c = counter.clone();
+        move || c.increment()
+    });
 
-    frame.set_frame(FrameType::EngravedBox);
-
-    let mut but = button::Button::default()
-        .with_size(80, 40)
-        .with_label("Click")
-        .center_of(&frame);
-
-    win.end();
-    win.show();
-
-    but.set_callback(move || unsafe { let ret = app::handle(CHANGE_FRAME, &win); println!("{}", ret); });
-
+    but_dec.set_callback({
+        let mut c = counter.clone();
+        move || c.decrement()
+    });
+    
     frame.handle2(move |f, ev| {
-        if ev as i32 == CHANGE_FRAME {
-            f.set_label("Works");
+        if ev as i32 == MyEvent::CHANGED {
+            f.set_label(&counter.clone().value().to_string());
             true
         } else {
             false
         }
     });
 
-    app.run().unwrap();
+    Ok(app.run()?)
 }
 ``` 
-The sent i32 signal can be created on the fly, or added to a const local or global, or within a `#[repr(i32)]` enum. 
+The sent i32 signal can be created on the fly, or added to a const local or global, or within an enum. 
 
 #### Advantages:
 - No overhead.
 - The signal is dealt with like any fltk event.
 - the app::handle function returns a bool which indicates whether the event was handled or not.
+- Allows handling of custom signals/events outside the event loop.
 
 #### Disadvantages:
 - The signal can only be handled in a widget's handle method.
