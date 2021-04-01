@@ -198,6 +198,7 @@ The sent i32 signal can be created on the fly, or added to a const local or glob
 - The signal is dealt with like any fltk event.
 - the app::handle function returns a bool which indicates whether the event was handled or not.
 - Allows handling of custom signals/events outside the event loop.
+- Allows an MVC or SVU architecture to your application.
 
 #### Disadvantages:
 - The signal can only be handled in a widget's handle method.
