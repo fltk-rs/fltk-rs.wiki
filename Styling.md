@@ -6,7 +6,7 @@ These all have setters and getters which can be found [here](https://docs.rs/flt
 
 An example of this:
 ```rust
-use fltk::{app, button::*, frame::*, window::*};
+use fltk::{app, button::*, enums::*, frame::*, prelude::*, window::*};
 
 fn main() {
     let app = app::App::default();
@@ -57,7 +57,7 @@ Widgets also support showing images within them, which is discussed more in the 
 ### Global styling
 These can be found in the app module. Starting from changing the app's scheme:
 ```rust
-use fltk::*;
+use fltk::{prelude::*, enums::*, *};
 let app = app::App::default().with_scheme(app::Scheme::Plastic);
 ```
 To setting the app's background color, default font, default frame type and whether to show focus on widgets.
@@ -76,7 +76,7 @@ To setting the app's background color, default font, default frame type and whet
 ### Custom Drawing
 FLTK also offers drawing primitives which makes giving a widget a custom appearance quite easy. This is done using the draw() method which takes a closure. Obviously there is a draw2() method where the closure also refers to the widget itself. Lets draw our own button, even though FLTK offers a ShadowFrame FrameType, let's create our own:
 ```rust
-use fltk::*;
+use fltk::{prelude::*, enums::*, *};
 
 fn main() {
     let app = app::App::default();
