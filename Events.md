@@ -7,7 +7,7 @@ We basically have multiple ways to handle events in FLTK:
 ### Setting the callback
 Part of the WidgetExt trait is the set_callback method:
 ```rust
-use fltk::*;
+use fltk::{prelude::*, *};
 
 fn main() {
     let app = app::App::default();
@@ -15,13 +15,13 @@ fn main() {
     let mut but = button::Button::new(160, 200, 80, 40, "Click me!");
     my_window.end();
     my_window.show();
-    but.set_callback(|| println!("The button was clicked!"));
+    but.set_callback(|_| println!("The button was clicked!"));
     app.run().unwrap();
 }
 ```
-The set_callback method has a second variant, unimaginatively called set_callback2, where the closure takes a mutable reference to the widget itself.
+
 ```rust
-use fltk::*;
+use fltk::{prelude::*, *};
 
 fn main() {
     let app = app::App::default();
@@ -29,7 +29,7 @@ fn main() {
     let mut but = button::Button::new(160, 200, 80, 40, "Click me!");
     my_window.end();
     my_window.show();
-    but.set_callback2(|b| b.set_label("Clicked!"));
+    but.set_callback(|b| b.set_label("Clicked!"));
     app.run().unwrap();
 }
 ```
@@ -38,14 +38,14 @@ This can be changed using the set_trigger() method. For buttons this might not m
 ```rust
 let mut inp = input::Input::new(/* params */);
 inp.set_trigger(CallbackTrigger::Changed);
-inp.set_callback2(|i| println!("my current value is: {}", i.value());
+inp.set_callback(|i| println!("my current value is: {}", i.value());
 ```
 
 ### Using the handle method
 The handle method takes a closure whose parameter is an Event, and returns a bool for handled events. The bool lets FLTK know whether the event was handled or not.
 The call looks like this:
 ```rust
-use fltk::*;
+use fltk::{prelude::*, *};
 
 fn main() {
     let app = app::App::default();
@@ -54,7 +54,7 @@ fn main() {
     my_window.end();
     my_window.show();
 
-    but.handle(|event| {
+    but.handle(|_, event| {
         println!("The event: {:?}", event);
         false
     });
@@ -64,7 +64,7 @@ fn main() {
 ```
 This prints the event, and doesn't handle it since we return false. Obviously we would like to do something useful, so change the handle call to:
 ```rust
-    but.handle(|event| match event {
+    but.handle(|_, event| match event {
         Event::Push => {
             println!("I was pushed!");
             true
@@ -74,9 +74,9 @@ This prints the event, and doesn't handle it since we return false. Obviously we
 ```
 Here we handle the Push event by doing something useful then  returning true, all other events are ignored and we return false.
 
-Like the set_callback method, this also has a second flavor handle2() where the closure also has a parameter which is the widget itself:
+Another example:
 ```rust
-    but.handle2(|b, event| match event {
+    but.handle(|b, event| match event {
         Event::Push => {
             b.set_label("Pushed");
             true
@@ -171,15 +171,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     but_inc.set_callback({
         let mut c = counter.clone();
-        move || c.increment()
+        move |_| c.increment()
     });
 
     but_dec.set_callback({
         let mut c = counter.clone();
-        move || c.decrement()
+        move |_| c.decrement()
     });
     
-    frame.handle2(move |f, ev| {
+    frame.handle(move |f, ev| {
         if ev as i32 == MyEvent::CHANGED {
             f.set_label(&counter.clone().value().to_string());
             true
