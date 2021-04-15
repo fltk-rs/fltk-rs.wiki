@@ -5,7 +5,7 @@ The windows themselves have the same interface as the other widgets provided by 
 Lets use what we've seen so far to create a window.
 
 ```rust
-use fltk::*;
+use fltk::{prelude::*, *};
 
 fn main() {
     let app = app::App::default();
@@ -30,7 +30,7 @@ The next call show() basically raises the window so it appears on the display.
 
 Windows can be embedded inside other windows:
 ```rust
-use fltk::*;
+use fltk::{prelude::*, *};
 
 fn main() {
     let app = app::App::default();
@@ -47,7 +47,7 @@ fn main() {
 
 Here the 2nd window, my_window2, is embedded inside the 1st window, my_window. We've given it the color black so it appears to us. Notice that its parent is the first window. Creating the 2nd window outside of the parent will basically create 2 separate windows, and will require a call to show():
 ```rust
-use fltk::*;
+use fltk::{prelude::*, *};
 
 fn main() {
     let app = app::App::default();
