@@ -6,7 +6,7 @@ What little layout fltk has, can be summarized in 2 forms:
 ### Packs
 Packs are widgets in the group module which also implement the GroupExt trait. There are 2 forms of packs, Vertical and Horizontal packs, Vertical being the default. Vertical packs only require the height of its children widgets, while horizontal packs only require the width of its children widgets, like in the example below:
 ```rust
-use fltk::*;
+use fltk::{prelude::*, *};
 
 fn main() {
     let app = app::App::default();
@@ -27,7 +27,7 @@ fn main() {
 This creates a pack widget inside the window, and fills it with 2 buttons. Notice that the x and y coordinates are no longer needed for the buttons. You can also embed packs inside packs like in the calculator example in the repo. 
 You can also use the Pack::auto_layout() method:
 ```rust
-use fltk::*;
+use fltk::{prelude::*, *};
 
 fn main() {
     let app = app::App::default();
@@ -53,7 +53,7 @@ In which case we don't even need the size of the buttons.
 ### Relative positioning
 The WidgetExt trait offers several constructor methods which allow us to construct widgets relative to other widgets size and position. This is similar to Qml's anchoring.
 ```rust
-use fltk::*;
+use fltk::{prelude::*, *};
 
 fn main() {
     let app = app::App::default();
