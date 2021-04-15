@@ -3,7 +3,7 @@ As we've seen with the Window widget, widgets can also implement other traits de
 Lets add a button to our previous example.
 
 ```rust
-use fltk::*;
+use fltk::{prelude::*, *};
 
 fn main() {
     let app = app::App::default();
@@ -19,7 +19,7 @@ fn main() {
 Notice that the button's parent is my_window since it's created between the implicit begin() and end() calls.
 Another way to add a widget is using the add(widget) method that's offered by widgets implementing the GroupExt trait:
 ```rust
-use fltk::*;
+use fltk::{prelude::*, *};
 
 fn main() {
     let app = app::App::default();
