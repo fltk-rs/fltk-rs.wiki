@@ -88,7 +88,7 @@ Another example:
 ### Using messages
 This allows us to create channels and a Sender and Receiver structs, we can then emit messages (which have to be Send + Sync safe) to be handled in our event loop. The advantage is that we avoid having to wrap our types in smart pointers when we need to pass them into closures or into spawned threads.
 ```rust
-use fltk::*;
+use fltk::{prelude::*, *};
 
 fn main() {
     let app = app::App::default();
@@ -117,7 +117,7 @@ fn main() {
 FLTK recognizes 29 events which are listed in enums::Event. However it allows us to create our own events using the app::handle(impl Into<i32>, window) call. The handle function takes an arbitrary i32 (> 30) value as a signal, ideally the values should be predefined, which can be handled within another widget's handle() method, the other widget needs to be within the window that was passed to app::handle.
 In the following example, we create a window with a frame and a button. The button's callback sends a CHANGED Event through the app::handle_main function. The CHANGED signal is queried in the frame's handle method.
 ```rust
-use fltk::{app, button::*, frame::*, group::*, window::*};
+use fltk::{app, button::*, enums::*, frame::*, group::*, prelude::*, window::*};
 use std::cell::RefCell;
 use std::rc::Rc;
 
