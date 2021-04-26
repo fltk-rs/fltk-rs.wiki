@@ -29,10 +29,14 @@ This section assumes you don't even have Rust installed, and is separated into d
 - Go to https://www.rust-lang.org/learn/get-started
 - Follow the link to `Visual Studio C++ Build tools` and download the MSVC compiler and Windows sdk.
 - Using the installer, install:
+
 ![image](https://user-images.githubusercontent.com/37966791/116013495-2dff8800-a639-11eb-8e4c-8c6228e00abc.png)
+
 and make sure the following are checked:
+
 ![image](https://user-images.githubusercontent.com/37966791/116013520-48d1fc80-a639-11eb-934a-fac6609135b4.png)
-You can also check CMake in the previous list, or download CMake from:
+
+- You can also check CMake in the previous list, or download CMake from:
 https://cmake.org/download/
 - If you don't have `git`, make sure to get it from:
 https://git-scm.com/downloads
