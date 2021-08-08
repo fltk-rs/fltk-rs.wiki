@@ -62,7 +62,7 @@ fn main() {
     let mut btn = MyCustomButton::new(50, "Click");
     // notice that set_color and set_callback are automatically implemented for us!
     btn.set_color(enums::Color::Cyan);
-    btn.set_callback(|b| println!("Clicked"));
+    btn.set_callback(|_| println!("Clicked"));
     
     wind.end();
     wind.show();
@@ -125,7 +125,7 @@ fn main() {
     let mut wind = window::Window::new(100, 100, 400, 300, "Hello from rust");
     let mut btn = MyCustomButton::new(50, "Click");
     btn.set_color(enums::Color::Cyan);
-    btn.set_callback(|b| println!("Clicked"));
+    btn.set_callback(|_| println!("Clicked"));
     wind.end();
     wind.show();
 
