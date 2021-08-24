@@ -101,6 +101,7 @@ fn main() {
     let (s, r) = app::channel();
     
     but.emit(s, true);
+    // This is equivalent to calling but.set_callback(move |_| s.send(true)); 
 
     while app.wait() {
         if let Some(msg) = r.recv() {
