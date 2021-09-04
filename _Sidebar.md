@@ -1,5 +1,6 @@
 - [Home](https://github.com/fltk-rs/fltk-rs/wiki)
     - [Setup](https://github.com/fltk-rs/fltk-rs/wiki/Setup)
+    - [cross-compiling](https://github.com/fltk-rs/fltk-rs/wiki/cross-compiling)
     - [The App struct](https://github.com/fltk-rs/fltk-rs/wiki/The-App-struct)
     - [Windows](https://github.com/fltk-rs/fltk-rs/wiki/Windows)
     - [Widgets](https://github.com/fltk-rs/fltk-rs/wiki/Widgets)
