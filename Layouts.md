@@ -1,7 +1,9 @@
-FLTK offers little in terms of layout, in the sense that there is no auto-layouts or flex boxes etc.
-What little layout fltk has, can be summarized in 2 forms:
+Out of the box, fltk-rs offers:
 - Packs
+- Grids
 - Widget relative positioning.
+You can also check the fltk-flex repo which offers a flex box layout widget:
+https://github.com/fltk-rs/fltk-flex
 
 ### Packs
 Packs are widgets in the group module which also implement the GroupExt trait. There are 2 forms of packs, Vertical and Horizontal packs, Vertical being the default. Vertical packs only require the height of its children widgets, while horizontal packs only require the width of its children widgets, like in the example below:
