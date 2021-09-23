@@ -23,7 +23,9 @@ fn main() {
 }
 ```
 The set_size method takes another widget and fixes its size to the value passed, in the example it's 30. Since this is a column, the 30 represents the height of the widget to be set.
-The other widget will be expandable since no size is set for it.
+The other widget will be expandable since no size is set for it. A full example can be found here:
+
+https://github.com/fltk-rs/fltk-rs/blob/master/fltk/examples/flex.rs
 
 ### Packs and Grids
 Packs & Grids (HGrid and VGrid) are widgets in the group module which also implement the GroupExt trait. There are 2 forms of packs, Vertical and Horizontal packs, Vertical being the default. Vertical packs only require the height of its children widgets, while horizontal packs only require the width of its children widgets, like in the example below:
