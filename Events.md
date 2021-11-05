@@ -204,3 +204,7 @@ The sent i32 signal can be created on the fly, or added to a const local or glob
 #### Disadvantages:
 - The signal can only be handled in a widget's handle method.
 - The signal is inaccessible within the event loop (for that, you might want to use WidgetExt::emit or channels described previously in this page). 
+
+### fltk-evented crate
+For an alternative `on_<event>` method of handling events, check the fltk-evented crate:
+https://crates.io/crates/fltk-evented
