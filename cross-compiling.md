@@ -27,7 +27,7 @@ The idea is that you need a C/C++ cross-compiler and a Rust target installed via
 Assuming you would like to cross-compile from Linux to 64-bit Windows, and are already able to build on your host machine:
 - You'll need to add the Rust target using:
 ```
-$ rustup target add x86_64-pc-windows-msvc # depending on the arch
+$ rustup target add x86_64-pc-windows-gnu # depending on the arch
 ```
 - Install a C/C++ cross-compiler like the Mingw toolchain. On Debian-based distros, you can run:
 ```
