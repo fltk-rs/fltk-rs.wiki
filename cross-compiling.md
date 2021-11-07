@@ -17,7 +17,7 @@ If the target you're compiling to, already has a prebuilt package:
 Add the target via rustup, then invoke the build:
 ```
 $ rustup target add <your target> # replace with one of the targets above
-$ cargo build --target=<your target> --features=fltk-bundled --no-default-features
+$ cargo build --target=<your target> --features=fltk-bundled
 ```
 
 ## Using a cross-compiling C/C++ toolchain
