@@ -1,13 +1,14 @@
 Button widgets serve multiple purposes and come in several forms:
-    - Button
-    - RadioButton
-    - ToggleButton
-    - RoundButton
-    - CheckButton
-    - LightButton
-    - RepeatButton
-    - RadioLightButton
-    - RadioRoundButton
+- Button
+- RadioButton
+- ToggleButton
+- RoundButton
+- CheckButton
+- LightButton
+- RepeatButton
+- RadioLightButton
+- RadioRoundButton
+
 These can be found in the button module.
 The simplest of which is the Button widget, which basically runs some action when clicked. This applies to all buttons as well:
 ```rust
