@@ -60,17 +60,19 @@ These can be found in the app module. Starting from changing the app's scheme:
 use fltk::{prelude::*, enums::*, *};
 let app = app::App::default().with_scheme(app::Scheme::Plastic);
 ```
-To setting the app's background color, default font, default frame type and whether to show focus on widgets.
+To setting the app's colors, default font, default frame type and whether to show focus on widgets.
 ```rust
     use fltk::*;
     let app = app::App::default();
 
     // global theming
-    let (r, g, b) = utils::hex2rgb(0xfafdf3);
-    app::set_color(r, g, b);
+    app::set_background_color(170, 189, 206);
+    app::set_background2_color(255, 255, 255);
+    app::set_foreground_color(0, 0, 0);
+    app::set_selection_color(255, 160,  63);
+    app::set_inactive_color(130, 149, 166);
     app::set_font(Font::Courier);
     app::set_frame_type(FrameType::RFlatBox);
-    app::set_visible_focus(false);
 ```
 
 ### Custom Drawing
