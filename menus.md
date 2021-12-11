@@ -154,4 +154,92 @@ fn main() {
 ```
 
 You might wonder, why go from a handful of lines in the first examples to a more complex manner of doing things. Each method has it's uses. 
-For simple drop down widgets, go with the first method. For an application's menu bar, go with the second. It allows you to specify Shortcuts and MenuFlags, and allows better decoupling of events, so you won't have to handle everything in the menu's callback.
+For simple drop down widgets, go with the first method. For an application's menu bar, go with the second. It allows you to specify Shortcuts and MenuFlags, and allows better decoupling of events, so you won't have to handle everything in the menu's callback. It's also easier to deal with submenus using the add() method, as in the [editor example](https://github.com/fltk-rs/fltk-rs/blob/master/fltk/examples/editor.rs):
+```rust
+        let mut menu = menu::SysMenuBar::default().with_size(800, 35);
+        menu.set_frame(FrameType::FlatBox);
+        menu.add_emit(
+            "&File/New...\t",
+            Shortcut::Ctrl | 'n',
+            menu::MenuFlag::Normal,
+            *s,
+            Message::New,
+        );
+
+        menu.add_emit(
+            "&File/Open...\t",
+            Shortcut::Ctrl | 'o',
+            menu::MenuFlag::Normal,
+            *s,
+            Message::Open,
+        );
+
+        menu.add_emit(
+            "&File/Save\t",
+            Shortcut::Ctrl | 's',
+            menu::MenuFlag::Normal,
+            *s,
+            Message::Save,
+        );
+
+        menu.add_emit(
+            "&File/Save as...\t",
+            Shortcut::Ctrl | 'w',
+            menu::MenuFlag::Normal,
+            *s,
+            Message::SaveAs,
+        );
+
+        menu.add_emit(
+            "&File/Print...\t",
+            Shortcut::Ctrl | 'p',
+            menu::MenuFlag::MenuDivider,
+            *s,
+            Message::Print,
+        );
+
+        menu.add_emit(
+            "&File/Quit\t",
+            Shortcut::Ctrl | 'q',
+            menu::MenuFlag::Normal,
+            *s,
+            Message::Quit,
+        );
+
+        menu.add_emit(
+            "&Edit/Cut\t",
+            Shortcut::Ctrl | 'x',
+            menu::MenuFlag::Normal,
+            *s,
+            Message::Cut,
+        );
+
+        menu.add_emit(
+            "&Edit/Copy\t",
+            Shortcut::Ctrl | 'c',
+            menu::MenuFlag::Normal,
+            *s,
+            Message::Copy,
+        );
+
+        menu.add_emit(
+            "&Edit/Paste\t",
+            Shortcut::Ctrl | 'v',
+            menu::MenuFlag::Normal,
+            *s,
+            Message::Paste,
+        );
+
+        menu.add_emit(
+            "&Help/About\t",
+            Shortcut::None,
+            menu::MenuFlag::Normal,
+            *s,
+            Message::About,
+        );
+
+        if let Some(mut item) = menu.find_item("&File/Quit\t") {
+            item.set_label_color(Color::Red);
+        }
+```
+Also notice the last call, which uses find_item() to find an item in the menu, and we hence set its label color to red.
