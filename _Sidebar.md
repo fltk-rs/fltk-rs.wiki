@@ -17,3 +17,4 @@
     - [Tables](https://github.com/fltk-rs/fltk-rs/wiki/tables)
     - [Valuators](https://github.com/fltk-rs/fltk-rs/wiki/valuators)
     - [Text](https://github.com/fltk-rs/fltk-rs/wiki/text)
+    - [Trees](https://github.com/fltk-rs/fltk-rs/wiki/trees)
