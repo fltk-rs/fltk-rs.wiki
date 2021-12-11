@@ -19,3 +19,4 @@
     - [Text](https://github.com/fltk-rs/fltk-rs/wiki/text)
     - [Trees](https://github.com/fltk-rs/fltk-rs/wiki/trees)
     - [Drawing things](https://github.com/fltk-rs/fltk-rs/wiki/drawing)
+    - [Dialogs](https://github.com/fltk-rs/fltk-rs/wiki/dialogs)
