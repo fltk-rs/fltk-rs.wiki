@@ -10,3 +10,4 @@
     - [Images](https://github.com/fltk-rs/fltk-rs/wiki/Images)
     - [Fluid](https://github.com/fltk-rs/fltk-rs/wiki/Fluid)
     - [Custom widgets](https://github.com/fltk-rs/fltk-rs/wiki/custom_widgets)
+    - [Menus](https://github.com/fltk-rs/fltk-rs/wiki/menus)
