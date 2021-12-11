@@ -12,3 +12,4 @@
     - [Custom widgets](https://github.com/fltk-rs/fltk-rs/wiki/custom_widgets)
     - [Group widgets](https://github.com/fltk-rs/fltk-rs/wiki/group_widgets)
     - [Menus](https://github.com/fltk-rs/fltk-rs/wiki/menus)
+    - [Buttons](https://github.com/fltk-rs/fltk-rs/wiki/buttons)
