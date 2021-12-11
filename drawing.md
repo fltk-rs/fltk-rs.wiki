@@ -26,3 +26,7 @@ fn main() {
 ```
 
 ![draw](https://user-images.githubusercontent.com/37966791/145693473-defb2298-fc6b-4d2f-8a0c-3d4902b39dd3.jpg)
+
+We've used the whole window as our canvas, but it can be any widget as well, or even draw::Offscreen surfaces (like in the [paint example](https://github.com/fltk-rs/fltk-rs/blob/master/fltk/examples/paint.rs)).
+
+Other available functions allow drawing lines, rects, arcs, pies, loops, polygons, even images.
