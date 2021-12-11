@@ -15,3 +15,4 @@
     - [Buttons](https://github.com/fltk-rs/fltk-rs/wiki/buttons)
     - [Input & Output](https://github.com/fltk-rs/fltk-rs/wiki/inout_widgets)
     - [Tables](https://github.com/fltk-rs/fltk-rs/wiki/tables)
+    - [Valuators](https://github.com/fltk-rs/fltk-rs/wiki/valuators)
