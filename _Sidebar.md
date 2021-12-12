@@ -8,6 +8,8 @@
     - [Events](https://github.com/fltk-rs/fltk-rs/wiki/events)
     - [Layouts](https://github.com/fltk-rs/fltk-rs/wiki/layouts)
     - [Styling](https://github.com/fltk-rs/fltk-rs/wiki/styling)
+    - [Colors](https://github.com/fltk-rs/fltk-rs/wiki/colors)
+    - [Fonts](https://github.com/fltk-rs/fltk-rs/wiki/fonts)
     - [Images](https://github.com/fltk-rs/fltk-rs/wiki/images)
     - [Fluid](https://github.com/fltk-rs/fltk-rs/wiki/fluid)
     - [Custom widgets](https://github.com/fltk-rs/fltk-rs/wiki/custom_widgets)
