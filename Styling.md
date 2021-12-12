@@ -77,6 +77,8 @@ To setting the app's colors, default font, default frame type and whether to sho
     app::set_frame_type(FrameType::RFlatBox);
 ```
 
+![image](https://user-images.githubusercontent.com/37966791/145727794-c4710bae-4c2a-4db7-b469-d5061bbea9f2.png)
+
 ### Custom Drawing
 FLTK also offers drawing primitives which makes giving a widget a custom appearance quite easy. This is done using the draw() method which takes a closure. Obviously there is a draw2() method where the closure also refers to the widget itself. Lets draw our own button, even though FLTK offers a ShadowFrame FrameType, let's create our own:
 ```rust
