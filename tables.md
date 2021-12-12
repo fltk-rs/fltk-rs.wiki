@@ -49,3 +49,5 @@ fn main() {
     app.run().unwrap();
 }
 ```
+
+![fltk-table](https://github.com/fltk-rs/fltk-table/raw/HEAD/screenshots/styled.jpg)
