@@ -75,4 +75,5 @@ fn main() {
 ![image](https://user-images.githubusercontent.com/37966791/145733713-2fe3207d-25f7-4acd-ae91-754679c5696a.png)
 
 The colors follow FLTK's colormap, which can be indexed from 0 to 255:
+
 ![colormap](https://www.fltk.org/doc-1.4/fltk-colormap.png)
