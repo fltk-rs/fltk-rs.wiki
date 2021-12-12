@@ -32,6 +32,9 @@ fn main() {
     app.run().unwrap();
 }
 ```
+
+![image](https://user-images.githubusercontent.com/37966791/145727397-dd713782-9f8e-474b-b009-f2ebeb5170ea.png)
+
 Alternatively you can query the textual value of the selected item:
 ```rust
 use fltk::{prelude::*, *};
@@ -243,3 +246,5 @@ For simple drop down widgets, go with the first method. For an application's men
         }
 ```
 Also notice the last call, which uses find_item() to find an item in the menu, and we hence set its label color to red.
+
+![image](https://user-images.githubusercontent.com/37966791/145727434-d66c6d55-018d-4341-9570-7c2864b5bf29.png)
