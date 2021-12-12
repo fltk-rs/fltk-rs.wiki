@@ -62,22 +62,38 @@ These can be found in the app module. Starting from changing the app's scheme:
 use fltk::{prelude::*, enums::*, *};
 let app = app::App::default().with_scheme(app::Scheme::Plastic);
 ```
+There are four schemes:
+- Base
+- Gtk
+- Gleam
+- Plastic
+
 To setting the app's colors, default font, default frame type and whether to show focus on widgets.
 ```rust
-    use fltk::*;
-    let app = app::App::default();
+use fltk::{app, button::Button, enums, frame::Frame, prelude::*, window::Window};
 
-    // global theming
+fn main() {
+    let app = app::App::default();
     app::set_background_color(170, 189, 206);
     app::set_background2_color(255, 255, 255);
     app::set_foreground_color(0, 0, 0);
     app::set_selection_color(255, 160,  63);
     app::set_inactive_color(130, 149, 166);
-    app::set_font(Font::Courier);
-    app::set_frame_type(FrameType::RFlatBox);
+    app::set_font(enums::Font::Times);
+    
+    let mut wind = Window::default().with_size(400, 300);
+    let mut frame = Frame::default().with_size(200, 100).center_of(&wind);
+    let mut but = Button::new(160, 210, 80, 40, "Click me!");
+    wind.end();
+    wind.show();
+
+    but.set_callback(move |_| frame.set_label("Hello world"));
+
+    app.run().unwrap();
+}
 ```
 
-![image](https://user-images.githubusercontent.com/37966791/145727794-c4710bae-4c2a-4db7-b469-d5061bbea9f2.png)
+![image](https://user-images.githubusercontent.com/37966791/145727821-5923fcd4-3a57-4a15-b36f-574b3e5321ea.png)
 
 ### Custom Drawing
 FLTK also offers drawing primitives which makes giving a widget a custom appearance quite easy. This is done using the draw() method which takes a closure. Obviously there is a draw2() method where the closure also refers to the widget itself. Lets draw our own button, even though FLTK offers a ShadowFrame FrameType, let's create our own:
@@ -139,3 +155,5 @@ fn main() {
     a.run().unwrap();
 }
 ```
+
+![aqua-classic](https://github.com/fltk-rs/fltk-theme/raw/main/screenshots/aqua_classic.jpg)
