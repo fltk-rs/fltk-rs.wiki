@@ -17,6 +17,7 @@
     - [Tables](https://github.com/fltk-rs/fltk-rs/wiki/tables)
     - [Valuators](https://github.com/fltk-rs/fltk-rs/wiki/valuators)
     - [Text](https://github.com/fltk-rs/fltk-rs/wiki/text)
+    - [Browsers](https://github.com/fltk-rs/fltk-rs/wiki/browsers)
     - [Trees](https://github.com/fltk-rs/fltk-rs/wiki/trees)
     - [Drawing things](https://github.com/fltk-rs/fltk-rs/wiki/drawing)
     - [Dialogs](https://github.com/fltk-rs/fltk-rs/wiki/dialogs)
