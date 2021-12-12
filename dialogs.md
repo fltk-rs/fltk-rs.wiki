@@ -167,3 +167,214 @@ fn main() {
 }
 ```
 The html can also be loaded using the HelpDialog::load(path_to_html_file) method. 
+
+### Alert dialogs
+FLTK also offers several dialog types which can be conveniently shown using free functions:
+- message
+- alert
+- choice
+- input
+- password (like input but doesn't show the inputted data)
+
+To show up a simple message dialog:
+```rust
+use fltk::{prelude::*, *};
+
+fn main() {
+    let app = app::App::default();
+    let mut wind = window::Window::default().with_size(400, 300);
+
+    let mut btn = button::Button::default()
+        .with_size(100, 30)
+        .with_label("Show dialog")
+        .center_of_parent();
+
+    wind.end();
+    wind.show();
+
+    btn.set_callback(|_| {
+        dialog::message_default("Message");
+    });
+
+    app.run().unwrap();
+}
+```
+This shows a message at a default location (basically near the pointer). If you would like to enter coordinates manually, you can use the message() function:
+```rust
+    btn.set_callback(|_| {
+        dialog::message(100, 100, "Message");
+    });
+```
+
+All the previously mentioned functions have to variants, one with _default() suffix which doesn't require coordinates, and the other without which requires coordinates.
+Some dialogs return a value, like choice, input, and password. Input and password return the inputted text, while choice returns an index of the chosen value:
+```rust
+use fltk::{prelude::*, *};
+
+fn main() {
+    let app = app::App::default();
+    let mut wind = window::Window::default().with_size(400, 300);
+
+    let mut btn = button::Button::default()
+        .with_size(100, 30)
+        .with_label("Show dialog")
+        .center_of_parent();
+
+    wind.end();
+    wind.show();
+
+    btn.set_callback(|_| {
+        // password and input also takes a second arg which is the default value
+        let pass = dialog::password_default("Enter password:", "");
+        if let Some(pass) = pass {
+            println!("{}", pass);
+        }
+    });
+
+    app.run().unwrap();
+}
+```
+
+An example with choice:
+```rust
+use fltk::{prelude::*, *};
+
+fn main() {
+    let app = app::App::default();
+    let mut wind = window::Window::default().with_size(400, 300);
+
+    let mut btn = button::Button::default()
+        .with_size(100, 30)
+        .with_label("Show dialog")
+        .center_of_parent();
+
+    wind.end();
+    wind.show();
+
+    btn.set_callback(|_| {
+        let choice = dialog::choice_default("Would you like to save", "No", "Yes", "Cancel");
+        println!("{}", choice);
+    });
+
+    app.run().unwrap();
+}
+```
+This will print the index, i.e. choosing No will print 0, Yes will print 1 and Cancel will print 2.
+
+You have noticed that all of these dialogs didn't have a title. You can add a title also using a free function called before the dialog:
+```rust
+        dialog::message_title("Exit!");
+        let choice = dialog::choice_default("Would you like to save", "No", "Yes", "Cancel");
+```
+
+You can also set the default title of all these dialog boxes using dialog::message_title_default(), you'll want to do this in the start of your app:
+```rust
+use fltk::{prelude::*, *};
+
+fn main() {
+    let app = app::App::default();
+    dialog::message_title_default("My App!");
+    let mut wind = window::Window::default().with_size(400, 300);
+
+    let mut btn = button::Button::default()
+        .with_size(100, 30)
+        .with_label("Show dialog")
+        .center_of_parent();
+
+    wind.end();
+    wind.show();
+
+    btn.set_callback(|_| {
+        let choice = dialog::choice_default("Would you like to save", "No", "Yes", "Cancel");
+        println!("{}", choice);
+    });
+
+    app.run().unwrap();
+}
+```
+
+## Custom dialogs
+All these dialogs make assumptions about your app that might not be correct, especially regarding colors and fonts. If you have a heavily customized app you would probably also want custom dialogs. A dialog is basically a modal window which is spawned during the application. This can have the same styling as the rest of your app:
+```rust
+use fltk::{
+    app, button,
+    enums::{Color, Font, FrameType},
+    frame, group, input,
+    prelude::*,
+    window,
+};
+
+fn style_button(btn: &mut button::Button) {
+    btn.set_color(Color::Cyan);
+    btn.set_frame(FrameType::RFlatBox);
+    btn.clear_visible_focus();
+}
+
+pub fn show_dialog() -> MyDialog {
+    MyDialog::default()
+}
+
+pub struct MyDialog {
+    inp: input::Input,
+}
+
+impl MyDialog {
+    pub fn default() -> Self {
+        let mut win = window::Window::default()
+            .with_size(400, 100)
+            .with_label("My Dialog");
+        win.set_color(Color::from_rgb(240, 240, 240));
+        let mut pack = group::Pack::default()
+            .with_size(300, 30)
+            .center_of_parent()
+            .with_type(group::PackType::Horizontal);
+        pack.set_spacing(20);
+        frame::Frame::default()
+            .with_size(80, 0)
+            .with_label("Enter name:");
+        let mut inp = input::Input::default().with_size(100, 0);
+        inp.set_frame(FrameType::FlatBox);
+        let mut ok = button::Button::default().with_size(80, 0).with_label("Ok");
+        style_button(&mut ok);
+        pack.end();
+        win.end();
+        win.make_modal(true);
+        win.show();
+        ok.set_callback({
+            let mut win = win.clone();
+            move |_| {
+                win.hide();
+            }
+        });
+        while win.shown() {
+            app::wait();
+        }
+        Self { inp }
+    }
+    pub fn value(&self) -> String {
+        self.inp.value()
+    }
+}
+
+fn main() {
+    let a = app::App::default();
+    app::set_font(Font::Times);
+    let mut win = window::Window::default().with_size(600, 400);
+    win.set_color(Color::from_rgb(240, 240, 240));
+    let mut btn = button::Button::default()
+        .with_size(80, 30)
+        .with_label("Click")
+        .center_of_parent();
+    style_button(&mut btn);
+    let mut frame = frame::Frame::new(btn.x() - 40, btn.y() - 100, btn.w() + 80, 30, None);
+    frame.set_frame(FrameType::BorderBox);
+    frame.set_color(Color::Red.inactive());
+    win.end();
+    win.show();
+    btn.set_callback(move |_| {
+        let d = show_dialog();
+        frame.set_label(&d.value());
+    });
+    a.run().unwrap();
+}
+```
