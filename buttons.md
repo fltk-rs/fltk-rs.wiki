@@ -48,6 +48,10 @@ fn main() {
     a.run().unwrap();
 }
 ```
+
+(The focus box can be removed using the clear_visible_focus() method `btn1.clear_visible_focus()`).
+![image](https://user-images.githubusercontent.com/37966791/145727291-8be40de6-8ec6-4e57-bb29-fa0f0ac3b251.png)
+
 Other toggle-able buttons don't have this property.
 
 You can query whether a button is toggled or not using the ButtonExt::value() method:
@@ -79,6 +83,8 @@ fn main() {
 ```
 CheckButton also provides a convenience method is_checked(), while radio buttons provide an is_toggled().
 
+![image](https://user-images.githubusercontent.com/37966791/145727325-7e5bb45f-674e-4bb2-81c8-27d0ee391d34.png)
+
 By default, toggle-able buttons are created untoggled, however this can be overridden using set_value(), or the convenience methods set_checked() (for CheckButton) and set_toggled() (for radio buttons):
 ```rust
 use fltk::{prelude::*, *};
@@ -108,3 +114,5 @@ fn main() {
     a.run().unwrap();
 }
 ```
+
+![image](https://user-images.githubusercontent.com/37966791/145727352-bf6dba5c-1a0c-4da4-8296-093e10470f0c.png)
