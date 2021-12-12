@@ -88,6 +88,8 @@ fn main() {
 }
 ```
 
+![image](https://user-images.githubusercontent.com/37966791/145727469-a7181ebf-a3a3-4675-af23-ec40d847a593.png)
+
 For a horizontal pack, we set the Pack type, then we only need to pass the widths of the children:
 ```rust
 use fltk::{prelude::*, *};
