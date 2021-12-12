@@ -30,6 +30,9 @@ fn main() {
     a.run().unwrap();
 }
 ```
+
+![image](https://user-images.githubusercontent.com/37966791/145727249-2fa4d384-2bd3-41fd-bbae-61a3a33b12f6.png)
+
 Notice that we used an IntInput to limit ourselves to integral values. Even though for the user they can't enter strings, the return of value() is still a String as far as the developer is concerned.
 
 Output widgets don't allow the user to modify their values:
@@ -49,6 +52,8 @@ fn main() {
     a.run().unwrap();
 }
 ```
+
+![image](https://user-images.githubusercontent.com/37966791/145727261-88ec533f-200b-4df7-a570-76ebd2ba520a.png)
 
 Input widgets also support being made read-only using the InputExt::set_readonly(bool) method:
 ```rust
