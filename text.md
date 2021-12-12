@@ -25,6 +25,8 @@ fn main() {
 }
 ```
 
+![image](https://user-images.githubusercontent.com/37966791/145727101-175fe355-1383-4789-ae40-2945ef0c63e2.png)
+
 Most operations are done through the TextBuffer. Text can be appended using append() or the whole content can be set using set_text().
 You can get back a clone (reference type) of the buffer using the DisplayExt::buffer() method:
 ```rust
@@ -72,6 +74,8 @@ fn main() {
     a.run().unwrap();
 }
 ```
+
+![image](https://user-images.githubusercontent.com/37966791/145727121-8396c77e-836d-4406-abd1-92af32ff7242.png)
 
 The TextBuffer has also a second purpose, and that's to provide a style buffer. A style buffer mirrors your text buffer and uses a style table (containing font, color and size) to add granular styling to your text, the style table itself is indexed, so to speak, using the corresponding letter:
 ```rust
@@ -122,6 +126,8 @@ fn main() {
     a.run().unwrap();
 }
 ```
+
+![image](https://user-images.githubusercontent.com/37966791/145727157-be992344-763d-41f9-b3d8-2dfa13fbaab1.png)
 
 The terminal example uses the SimpleTerminal along with a style TextBuffer. It can be found here:
 https://github.com/fltk-rs/fltk-rs/blob/master/fltk/examples/terminal.rs
