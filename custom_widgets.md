@@ -147,3 +147,5 @@ fn main() {
     println!("Our button was clicked {} times", btn.num_clicks());
 }
 ```
+
+![image](https://user-images.githubusercontent.com/37966791/145727718-fd0ee71f-f0c2-4438-a038-9b6950638a35.png)
