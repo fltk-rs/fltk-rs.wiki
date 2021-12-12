@@ -1,4 +1,4 @@
-fltk-rs allows you to create custom widgets. We need to define a struct which extends an already existing widget and widget type. The most basic widget type being widget::Widget. In the following example, we'll extend a frame::Frame since at least it comes with its label drawn, and we want to make it round and clickable (full code in the end):
+fltk-rs allows you to create custom widgets. We need to define a struct which extends an already existing widget and widget type. The most basic widget type being widget::Widget. 
 1- Define your struct and whatever other internal data needs to be stored in it.
 ```rust
 use fltk::{prelude::*, *};
@@ -6,7 +6,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 struct MyCustomButton {
-    inner: frame::Frame,
+    inner: widget::Widget,
     num_clicks: Rc<RefCell<i32>>,
 }
 ```
@@ -17,24 +17,30 @@ You'll notice 2 things, we're using an Rc RefCell for the data we're storing. Th
 impl MyCustomButton {
     // our constructor
     pub fn new(radius: i32, label: &str) -> Self {
-        let mut frame = frame::Frame::default()
+        let mut inner = widget::Widget::default()
             .with_size(radius * 2, radius * 2)
             .with_label(label)
             .center_of_parent();
-        frame.set_frame(enums::FrameType::OFlatBox);
+        inner.set_frame(enums::FrameType::OFlatBox);
         let num_clicks = 0;
         let num_clicks = Rc::from(RefCell::from(num_clicks));
         let clicks = num_clicks.clone();
-        frame.handle(move |f, ev| match ev {
+        inner.draw(|i| { // we need a draw implementation
+            draw::draw_box(i.frame(), i.x(), i.y(), i.w(), i.h(), i.color());
+            draw::set_draw_color(enums::Color::Black); // for the text
+            draw::set_font(enums::Font::Helvetica, app::font_size());
+            draw::draw_text2(&i.label(), i.x(), i.y(), i.w(), i.h(), i.align());
+        });
+        inner.handle(move |i, ev| match ev {
             enums::Event::Push => {
                 *clicks.borrow_mut() += 1; // increment num_clicks
-                f.do_callback(); // do the callback which we'll set using set_callback().
+                i.do_callback(); // do the callback which we'll set using set_callback().
                 true
             }
             _ => false,
         });
         Self {
-            inner: frame,
+            inner,
             num_clicks,
         }
     }
@@ -48,8 +54,8 @@ impl MyCustomButton {
 
 3- Apply the widget_extends! macro to our struct, the macro requires the base type, and the member via which our custom type is extended. This is done via implementing the Deref and DerefMut traits. The macro also adds other convenience constructors and anchoring methods:
 ```rust
-// Extend frame::Frame via the member `inner` and add other initializers and constructors
-widget_extends!(MyCustomButton, frame::Frame, inner);
+// Extend widget::Widget via the member `inner` and add other initializers and constructors
+widget_extends!(MyCustomButton, widget::Widget, inner);
 ```
 
 Now we're ready to try out our struct:
@@ -81,31 +87,37 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 struct MyCustomButton {
-    inner: frame::Frame,
+    inner: widget::Widget,
     num_clicks: Rc<RefCell<i32>>,
 }
 
 impl MyCustomButton {
     // our constructor
     pub fn new(radius: i32, label: &str) -> Self {
-        let mut frame = frame::Frame::default()
+        let mut inner = widget::Widget::default()
             .with_size(radius * 2, radius * 2)
             .with_label(label)
             .center_of_parent();
-        frame.set_frame(enums::FrameType::OFlatBox);
+        inner.set_frame(enums::FrameType::OFlatBox);
         let num_clicks = 0;
         let num_clicks = Rc::from(RefCell::from(num_clicks));
         let clicks = num_clicks.clone();
-        frame.handle(move |f, ev| match ev {
+        inner.draw(|i| { // we need a draw implementation
+            draw::draw_box(i.frame(), i.x(), i.y(), i.w(), i.h(), i.color());
+            draw::set_draw_color(enums::Color::Black); // for the text
+            draw::set_font(enums::Font::Helvetica, app::font_size());
+            draw::draw_text2(&i.label(), i.x(), i.y(), i.w(), i.h(), i.align());
+        });
+        inner.handle(move |i, ev| match ev {
             enums::Event::Push => {
                 *clicks.borrow_mut() += 1; // increment num_clicks
-                f.do_callback(); // do the callback which we'll set using set_callback().
+                i.do_callback(); // do the callback which we'll set using set_callback().
                 true
             }
             _ => false,
         });
         Self {
-            inner: frame,
+            inner,
             num_clicks,
         }
     }
@@ -116,8 +128,8 @@ impl MyCustomButton {
     }
 }
 
-// Extend frame::Frame via the member `inner` and add other initializers and constructors
-widget_extends!(MyCustomButton, frame::Frame, inner);
+// Extend widget::Widget via the member `inner` and add other initializers and constructors
+widget_extends!(MyCustomButton, widget::Widget, inner);
 
 fn main() {
     let app = app::App::default().with_scheme(app::Scheme::Gleam);
