@@ -105,6 +105,8 @@ fn main() {
 }
 ```
 
+![image](https://user-images.githubusercontent.com/37966791/145726912-600e4c58-32b7-4a1b-8e6a-44e640549722.png)
+
 A convenience function is also provided using file_chooser() and dir_chooser() functions:
 ```rust
 use fltk::{prelude::*, *};
@@ -167,6 +169,8 @@ fn main() {
 }
 ```
 The html can also be loaded using the HelpDialog::load(path_to_html_file) method. 
+
+![image](https://user-images.githubusercontent.com/37966791/145726889-442d0453-e1d0-4b41-8717-f121fdf860fa.png)
 
 ### Alert dialogs
 FLTK also offers several dialog types which can be conveniently shown using free functions:
@@ -235,6 +239,8 @@ fn main() {
 }
 ```
 
+![image](https://user-images.githubusercontent.com/37966791/145726850-61fc17e4-cd6e-4821-a9b5-396203806066.png)
+
 An example with choice:
 ```rust
 use fltk::{prelude::*, *};
@@ -260,6 +266,8 @@ fn main() {
 }
 ```
 This will print the index, i.e. choosing No will print 0, Yes will print 1 and Cancel will print 2.
+
+![image](https://user-images.githubusercontent.com/37966791/145726775-d000a807-8bf5-439b-a991-8bf25fcd5049.png)
 
 You have noticed that all of these dialogs didn't have a title. You can add a title also using a free function called before the dialog:
 ```rust
@@ -292,6 +300,7 @@ fn main() {
     app.run().unwrap();
 }
 ```
+![image](https://user-images.githubusercontent.com/37966791/145726685-f086bde2-db63-4fa8-a579-954dbacbe44d.png)
 
 ## Custom dialogs
 All these dialogs make assumptions about your app that might not be correct, especially regarding colors and fonts. If you have a heavily customized app you would probably also want custom dialogs. A dialog is basically a modal window which is spawned during the application. This can have the same styling as the rest of your app:
@@ -378,3 +387,5 @@ fn main() {
     a.run().unwrap();
 }
 ```
+
+![image](https://user-images.githubusercontent.com/37966791/145726727-a0018457-1d87-4519-9d6e-08d8f8030d1a.png)
