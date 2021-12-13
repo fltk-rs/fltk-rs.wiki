@@ -389,3 +389,26 @@ fn main() {
 ```
 
 ![image](https://user-images.githubusercontent.com/37966791/145726727-a0018457-1d87-4519-9d6e-08d8f8030d1a.png)
+
+## Printer dialog
+FLTK also offers a printer dialog which uses your platform's native printer dialog:
+```rust
+use fltk::{prelude::*, *};
+let mut but = button::Button::default();
+but.set_callback(|widget| {
+    let mut printer = printer::Printer::default();
+    if printer.begin_job(1).is_ok() {
+        printer.begin_page().ok();
+        let (width, height) = printer.printable_rect();
+        draw::set_draw_color(enums::Color::Black);
+        draw::set_line_style(draw::LineStyle::Solid, 2);
+        draw::draw_rect(0, 0, width, height);
+        draw::set_font(enums::Font::Courier, 12);
+        printer.set_origin(width / 2, height / 2);
+        printer.print_widget(widget, -widget.width() / 2, -widget.height() / 2);
+        printer.end_page().ok();
+        printer.end_job();
+    }
+});
+```
+Here it's just printing the button's image and specifying where it shows on the paper. You can pass any widget (mostly like a TextEditor widget) as the printed widget.
