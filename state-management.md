@@ -3,9 +3,11 @@ FLTK doesn't impose a certain form of state management or app architecture. This
 There are in the fltk-rs org 2 crates which offer means of state management:
 
 - [flemish](https://github.com/fltk-rs/flemish):
+
 Offers an Elm like SVU architecture. This is reactive, immutable, and tears down the view which each Message.
 
-- fltk-evented:
+- [fltk-evented](https://github.com/fltk-rs/fltk-evented):
+
 This resembles immediate-mode guis in that all events are handled in the event loop.
 
 Both crates avoid the use of callbacks since these can be a pain in Rust in terms of lifetimes and borrowing. You need to use shared smart pointers with interior mutability to be able to borrow into a callback.
