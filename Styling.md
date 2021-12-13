@@ -6,53 +6,73 @@ These all have setters and getters which can be found [here](https://docs.rs/flt
 
 An example of this:
 ```rust
-use fltk::{app, button::*, enums::*, frame::*, prelude::*, window::*};
+use fltk::{
+    enums::{Align, Color, Font, FrameType},
+    prelude::*,
+    *,
+};
+
+const BLUE: Color = Color::from_hex(0x42A5F5);
+const SEL_BLUE: Color = Color::from_hex(0x2196F3);
+const GRAY: Color = Color::from_hex(0x757575);
+const WIDTH: i32 = 600;
+const HEIGHT: i32 = 400;
 
 fn main() {
     let app = app::App::default();
-
-    let mut wind = Window::default()
-        .with_size(160, 200)
-        .center_screen()
-        .with_label("Counter");
-    let mut frame = Frame::default()
+    let mut win = window::Window::default()
+        .with_size(WIDTH, HEIGHT)
+        .with_label("Flutter-like!");
+    let mut bar =
+        frame::Frame::new(0, 0, WIDTH, 60, "  FLTK App!").with_align(Align::Left | Align::Inside);
+    let mut text = frame::Frame::default()
         .with_size(100, 40)
-        .center_of(&wind)
+        .center_of(&win)
+        .with_label("You have pushed the button this many times:");
+    let mut count = frame::Frame::default()
+        .size_of(&text)
+        .below_of(&text, 0)
         .with_label("0");
-    frame.set_label_size(20);
-    let mut but_inc = Button::default()
-        .size_of(&frame)
-        .above_of(&frame, 0)
-        .with_label("+");
-    let mut but_dec = Button::default()
-        .size_of(&frame)
-        .below_of(&frame, 0)
-        .with_label("-");
-    wind.make_resizable(true);
-    wind.end();
-    wind.show(); 
+    let mut but = button::Button::new(WIDTH - 100, HEIGHT - 100, 60, 60, "@+6plus");
+    win.end();
+    win.make_resizable(true);
+    win.show();
 
     // Theming
-    wind.set_color(Color::from_u32(0xffebee));
-    but_inc.set_color(Color::from_u32(0x304FFE));
-    but_inc.set_selection_color(Color::Green);
-    but_inc.set_label_size(20);
-    but_inc.set_frame(FrameType::FlatBox);
-    but_inc.set_down_frame(FrameType::FlatBox);
-    but_inc.set_label_color(Color::White);
-    but_dec.set_color(Color::from_u32(0x2962FF));
-    but_dec.set_selection_color(Color::Red);
-    but_dec.set_frame(FrameType::FlatBox);
-    but_dec.set_down_frame(FrameType::FlatBox);
-    but_dec.set_label_size(20);
-    but_dec.set_label_color(Color::White);
+    app::background(255, 255, 255);
+    app::set_visible_focus(false);
+
+    bar.set_frame(FrameType::FlatBox);
+    bar.set_label_size(22);
+    bar.set_label_color(Color::White);
+    bar.set_color(BLUE);
+    bar.draw(|b| {
+        draw::set_draw_rgb_color(211, 211, 211);
+        draw::draw_rectf(0, b.height(), b.width(), 3);
+    });
+
+    text.set_label_size(18);
+    text.set_label_font(Font::Times);
+
+    count.set_label_size(36);
+    count.set_label_color(GRAY);
+
+    but.set_color(BLUE);
+    but.set_selection_color(SEL_BLUE);
+    but.set_label_color(Color::White);
+    but.set_frame(FrameType::OFlatFrame);
     // End theming
+
+    but.set_callback(move |_| {
+        let label = (count.label().parse::<i32>().unwrap() + 1).to_string();
+        count.set_label(&label);
+    });
 
     app.run().unwrap();
 }
 ```
 
-![counter](https://github.com/MoAlyousef/fltk-rs/blob/master/screenshots/counter.jpg)
+![counter](https://github.com/MoAlyousef/fltk-rs/blob/master/screenshots/flutter-like.jpg)
 
 Widgets also support showing images within them, which is discussed more in the Images section.
 
