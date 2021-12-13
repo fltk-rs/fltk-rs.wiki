@@ -8,7 +8,7 @@ Offers an Elm like SVU architecture. This is reactive, immutable, and tears down
 
 - [fltk-evented](https://github.com/fltk-rs/fltk-evented):
 
-This resembles immediate-mode guis in that all events are handled in the event loop.
+This resembles immediate-mode guis in that all events are handled in the event loop. In reality it's also reactive but mutable. This doesn't cause a redraw with triggers.
 
 Both crates avoid the use of callbacks since these can be a pain in Rust in terms of lifetimes and borrowing. You need to use shared smart pointers with interior mutability to be able to borrow into a callback.
 
