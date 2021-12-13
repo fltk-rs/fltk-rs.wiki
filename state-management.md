@@ -4,7 +4,7 @@ There are in the fltk-rs org 2 crates which offer means of state management:
 
 - [flemish](https://github.com/fltk-rs/flemish):
 
-Offers an Elm like SVU architecture. This is reactive, immutable, and tears down the view which each Message.
+Offers an Elm like SVU architecture. This is reactive, immutable in essence, and tears down the view which each Message.
 
 - [fltk-evented](https://github.com/fltk-rs/fltk-evented):
 
