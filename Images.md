@@ -1,4 +1,4 @@
-FLTK supports several image types, namely:
+FLTK supports vector and raster graphics, and out of the box offers several image types, namely:
 - BmpImage
 - JpegImage
 - GifImage
@@ -25,7 +25,7 @@ let image = image::SvgImage::load("screenshots/RustLogo.svg").unwrap();
 let image= image::SvgImage::from_data(&data).unwrap();
 ```
 
-Images can be used with widgets either via the WidgetExt::set_image() or set_deimage() (for deactivated/grayed image):
+Images can be used with widgets either via the WidgetExt::set_image()/set_image_scaled() or set_deimage()/set_deimage_scaled() (for deactivated/grayed image):
 
 ```rust
     let mut frame = frame::Frame::new(0, 0, 400, 300, "");
@@ -45,3 +45,5 @@ Or via WidgetExt::draw() method:
 ```
 
 ![svg](https://github.com/MoAlyousef/fltk-rs/blob/master/screenshots/hello.jpg)
+
+Using images in your app for icons and backgrounds also helps in giving your app its style.
