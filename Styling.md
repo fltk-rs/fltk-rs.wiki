@@ -1,6 +1,6 @@
-FLTK has a lot to offer in terms of styling applications.
+FLTK has a lot to offer in terms of styling applications. We have already seen that we can use true color and different fonts, in addition to draw custom things. Styling is making use of all that. It can be done per widget leveraging the methods in WidgetExt, or globally using functions in the app module.
 
-### WidgetExt
+## WidgetExt
 Most of the WidgetExt trait is related to modifying the frame type, label type, widget color, text color, text font and text size.
 These all have setters and getters which can be found [here](https://docs.rs/fltk/*/fltk/prelude/trait.WidgetExt.html).
 
@@ -76,7 +76,8 @@ fn main() {
 
 Widgets also support showing images within them, which is discussed more in the Images section.
 
-### Global styling
+## Global styling
+
 These can be found in the app module. Starting from changing the app's scheme:
 ```rust
 use fltk::{prelude::*, enums::*, *};
