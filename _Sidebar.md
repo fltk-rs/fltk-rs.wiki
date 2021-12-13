@@ -2,6 +2,7 @@
     - [Setup](https://github.com/fltk-rs/fltk-rs/wiki/Setup)
     - [Cross Compiling](https://github.com/fltk-rs/fltk-rs/wiki/cross-compiling)
     - [The App struct](https://github.com/fltk-rs/fltk-rs/wiki/app)
+    - [State Management](https://github.com/fltk-rs/fltk-rs/wiki/state-management}
     - [Windows](https://github.com/fltk-rs/fltk-rs/wiki/windows)
     - [Widgets](https://github.com/fltk-rs/fltk-rs/wiki/widgets)
     - [Labels](https://github.com/fltk-rs/fltk-rs/wiki/labels)
