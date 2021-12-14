@@ -25,9 +25,12 @@ impl MyApp {
         let app = app::App::default();
         let (s, receiver) = app::channel();
         let mut main_win = window::Window::default().with_size(400, 300);
-        let col = group::Flex::default().with_size(100, 200).column().center_of_parent();
+        let col = group::Flex::default()
+            .with_size(100, 200)
+            .column()
+            .center_of_parent();
         let mut inc = button::Button::default().with_label("+");
-        inc.emit(s.clone(), Message::Inc);
+        inc.emit(s, Message::Inc);
         let frame = frame::Frame::default().with_label(&count.to_string());
         let mut dec = button::Button::default().with_label("-");
         dec.emit(s, Message::Dec);
@@ -35,7 +38,11 @@ impl MyApp {
         main_win.end();
         main_win.show();
         Self {
-            app, main_win, frame, count, receiver
+            app,
+            main_win,
+            frame,
+            count,
+            receiver,
         }
     }
 
