@@ -1,7 +1,64 @@
 FLTK doesn't impose a certain form of state management or app architecture. This is left to the user. All the examples in the fltk-rs repo and this wiki already use either callbacks or messages, you'll find many examples of both methods.
 Those were discussed in the [events page](https://github.com/fltk-rs/fltk-rs/wiki/events).
 
-There 2 crates under the fltk-rs org which offer means of state management:
+Also all the examples might appear to handle everything in the main function, this is only for simplicity. You can create your own App struct, include the main window in it and the state of your app:
+```rust
+use fltk::{prelude::*, *};
+
+#[derive(Copy, Clone)]
+enum Message {
+    Inc,
+    Dec,
+}
+
+struct MyApp {
+    app: app::App,
+    main_win: window::Window,
+    frame: frame::Frame,
+    count: i32,
+    receiver: app::Receiver<Message>,
+}
+
+impl MyApp {
+    pub fn new() -> Self {
+        let count = 0;
+        let app = app::App::default();
+        let (s, receiver) = app::channel();
+        let mut main_win = window::Window::default().with_size(400, 300);
+        let col = group::Flex::default().with_size(100, 200).column().center_of_parent();
+        let mut inc = button::Button::default().with_label("+");
+        inc.emit(s.clone(), Message::Inc);
+        let frame = frame::Frame::default().with_label(&count.to_string());
+        let mut dec = button::Button::default().with_label("-");
+        dec.emit(s, Message::Dec);
+        col.end();
+        main_win.end();
+        main_win.show();
+        Self {
+            app, main_win, frame, count, receiver
+        }
+    }
+
+    pub fn run(mut self) {
+        while self.app.wait() {
+            if let Some(msg) = self.receiver.recv() {
+                match msg {
+                    Message::Inc => self.count += 1,
+                    Message::Dec => self.count -= 1,
+                }
+                self.frame.set_label(&self.count.to_string());
+            }
+        }
+    }
+}
+
+fn main() {
+    let a = MyApp::new();
+    a.run();
+}
+```
+
+There are 2 crates under the fltk-rs org which offer means of state management:
 
 - [flemish](https://github.com/fltk-rs/flemish):
 
