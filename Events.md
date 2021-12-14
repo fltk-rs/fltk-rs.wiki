@@ -114,6 +114,45 @@ fn main() {
 }
 ```
 
+You're also not limited to using fltk channels, you can use any channel. For example, this uses the std channel:
+```rust
+let (s, r) = std::sync::mpsc::channel::<Message>();
+btn.set_callback(move |_| {
+    s.send(Message::SomeMessage).unwrap();
+});
+```
+
+You can also define a method which applies to all widgets, similar to the emit() method:
+```rust
+use std::sync::mpsc::Sender;
+
+pub trait SenderWidget<W, T>
+where
+    W: WidgetExt,
+    T: Send + Sync + Clone + 'static,
+{
+    fn send(&mut self, sender: Sender<T>, msg: T);
+}
+
+impl<W, T> SenderWidget<W, T> for W
+where
+    W: WidgetExt,
+    T: Send + Sync + Clone + 'static,
+{
+    fn send(&mut self, sender: Sender<T>, msg: T) {
+        self.set_callback(move |_| {
+            sender.send(msg.clone()).unwrap();
+        });
+    }
+}
+
+fn main() {
+    let btn = button::Button::default();
+    let (s, r) = std::sync::mpsc::channel::<Message>();
+    btn.send(s.clone(), Message::SomeMessage);
+}
+```
+
 ### Creating our own events
 FLTK recognizes 29 events which are listed in enums::Event. However it allows us to create our own events using the app::handle(impl Into<i32>, window) call. The handle function takes an arbitrary i32 (> 30) value as a signal, ideally the values should be predefined, which can be handled within another widget's handle() method, the other widget needs to be within the window that was passed to app::handle.
 In the following example, we create a window with a frame and a button. The button's callback sends a CHANGED Event through the app::handle_main function. The CHANGED signal is queried in the frame's handle method.
