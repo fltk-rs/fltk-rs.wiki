@@ -59,5 +59,44 @@ fn main() {
     a.run().unwrap();
 }
 ```
+
 3- Timeouts
 fltk offers timeouts for recurring operations. We can add a timeout, repeat it and remove it:
+```rust
+extern crate once_cell;
+
+use fltk::{prelude::*, *};
+use once_cell::sync::OnceCell;
+use std::sync::Mutex;
+
+static SLIDING_BTN: OnceCell<Mutex<button::Button>> = OnceCell::new();
+
+fn callback() {
+    let mut btn = SLIDING_BTN.get().unwrap().lock().unwrap();
+    let new_width = btn.w() - 2;
+    let height = btn.h();
+    if new_width == 0 {
+        app::remove_timeout(callback);
+    } else {
+        btn.set_size(new_width, height);
+        btn.parent().unwrap().redraw();
+        app::repeat_timeout2(0.016, callback);
+    }
+}
+
+fn main() {
+    let a = app::App::default();
+    let mut win = window::Window::default().with_size(400, 300);
+    let mut btn = button::Button::new(0, 0, 100, 300, None);
+    btn.set_callback(|_| {
+        app::add_timeout2(0.016, callback);
+    });
+    SLIDING_BTN.set(Mutex::new(btn)).unwrap();
+    win.end();
+    win.show();
+
+    a.run().unwrap();
+}
+```
+Notice we're using an external crate once_cell. 
+We basically add the timeout when the user clicks the button, and depending on the size of the button we either repeat it or remove it.
