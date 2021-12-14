@@ -25,3 +25,4 @@
     - [Tables](https://github.com/fltk-rs/fltk-rs/wiki/tables)
     - [Dialogs](https://github.com/fltk-rs/fltk-rs/wiki/dialogs)
     - [Custom widgets](https://github.com/fltk-rs/fltk-rs/wiki/custom_widgets)
+    - [Animations](https://github.com/fltk-rs/fltk-rs/wiki/animations)
