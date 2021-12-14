@@ -113,6 +113,17 @@ fn main() {
     }
 }
 ```
+Messages can be received in the event loop like in the previous example, otherwise you can receive messages in a background thread or in app::add_idle()' s callback:
+```rust
+    app::add_idle(move || {
+        if let Some(msg) = r.recv() {
+            match msg {
+                true => println!("Clicked"),
+                false => (), // Here we basically do nothing
+            }
+        }
+    });
+```
 
 You're also not limited to using fltk channels, you can use any channel. For example, this uses the std channel:
 ```rust
