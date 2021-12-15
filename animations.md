@@ -32,7 +32,8 @@ fn main() {
     a.run().unwrap();
 }
 ```
-2- Leveraging app::wait() and app::check()
+2- Leveraging the event loop:
+
 fltk offers app::wait() and app::check() which allow updating the ui during a blocking operation:
 ```rust
 use fltk::{prelude::*, *};
