@@ -1,4 +1,8 @@
-fltk-rs provides free functions in the draw module which allow you to draw custom elements. The drawing works only if the calls are done in a context which allows drawing, such as in the WidgetBase::draw() method:
+fltk-rs provides free functions in the draw module which allow you to draw custom elements. The drawing works only if the calls are done in a context which allows drawing, such as in the WidgetBase::draw() method or in an Offscreen context:
+
+## Drawing in widgets
+
+Notice we use the draw calls inside our widget's draw method:
 ```rust
 use fltk::{enums, prelude::*, *};
 
@@ -27,9 +31,7 @@ fn main() {
 
 ![draw](https://user-images.githubusercontent.com/37966791/145693473-defb2298-fc6b-4d2f-8a0c-3d4902b39dd3.jpg)
 
-We've used the whole window as our canvas, but it can be any widget as well, or even draw::Offscreen surfaces (like in the [paint example](https://github.com/fltk-rs/fltk-rs/blob/master/fltk/examples/paint.rs)).
-
-Other available functions allow drawing lines, rects, arcs, pies, loops, polygons, even images.
+We've used the whole window as our canvas, but it can be any widget as well. Other available functions allow drawing lines, rects, arcs, pies, loops, polygons, even images.
 
 ## Offscreen drawing
 Sometimes you would like to draw things in response to events, such as when the patients pushes and drags the cursor. In this case, you can use a draw::Offscreen to do that. In that case, we use the widget's draw method to just copy the Offscreen contents, while we do our drawing in the widget's handle method:
