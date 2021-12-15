@@ -29,4 +29,10 @@ fn main() {
     app.run().unwrap();
 }
 ```
-This will give your application a Gtk app appearance. There are other schemes: Basic, Gtk, Plastic and Gleam.
+This will give your application a Gtk app appearance. There are other built-in schemes: Basic, Plastic and Gleam.
+
+The App struct is also responsible for loading system fonts at the start of the application using the load_system_fonts() method. 
+
+A typical fltk-rs application will construct the App struct prior to creating any widgets and showing the main window. 
+
+Any logic added after calling the run() method, will be executed after the event loop is terminated (typically by closing the all windows of your application, or by calling the quit() method). That logic could include respawning the app if needed. 
