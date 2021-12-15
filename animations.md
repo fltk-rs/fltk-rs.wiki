@@ -1,6 +1,10 @@
 Animations can be shown in fltk-rs using several mechanism:
+- Spawning threads
+- Leveraging the event loop
+- Timeouts
 
-1- Spawning a thread:
+## Spawning threads
+
 This ensures we don't block the main/ui thread:
 ```rust
 use fltk::{prelude::*, *};
@@ -32,7 +36,8 @@ fn main() {
     a.run().unwrap();
 }
 ```
-2- Leveraging the event loop:
+
+## Leveraging the event loop
 
 fltk offers app::wait() and app::check() which allow updating the ui during a blocking operation:
 ```rust
@@ -61,27 +66,26 @@ fn main() {
 }
 ```
 
-3- Timeouts
+## Timeouts
+
 fltk offers timeouts for recurring operations. We can add a timeout, repeat it and remove it:
 ```rust
 extern crate once_cell;
-
 use fltk::{prelude::*, *};
-use once_cell::sync::OnceCell;
-use std::sync::Mutex;
 
-static SLIDING_BTN: OnceCell<Mutex<button::Button>> = OnceCell::new();
-
-fn callback() {
-    let mut btn = SLIDING_BTN.get().unwrap().lock().unwrap();
-    let new_width = btn.w() - 2;
-    let height = btn.h();
-    if new_width == 0 {
-        app::remove_timeout(callback);
+fn move_button(mut btn: button::Button) {
+    btn.set_size(btn.w() - 2, btn.h());
+    btn.parent().unwrap().redraw();
+    if btn.w() == 0 {
+        app::remove_timeout(move || {
+            let btn = btn.clone();
+            move_button(btn);
+        });
     } else {
-        btn.set_size(new_width, height);
-        btn.parent().unwrap().redraw();
-        app::repeat_timeout2(0.016, callback);
+        app::repeat_timeout(0.3, move || {
+            let btn = btn.clone();
+            move_button(btn);
+        });
     }
 }
 
@@ -89,15 +93,19 @@ fn main() {
     let a = app::App::default();
     let mut win = window::Window::default().with_size(400, 300);
     let mut btn = button::Button::new(0, 0, 100, 300, None);
-    btn.set_callback(|_| {
-        app::add_timeout2(0.016, callback);
-    });
-    SLIDING_BTN.set(Mutex::new(btn)).unwrap();
     win.end();
     win.show();
+
+    btn.set_callback(|b| {
+        let btn = b.clone();
+        app::add_timeout(0.016, move || {
+            let btn = btn.clone();
+            move_button(btn)
+        });
+    });
 
     a.run().unwrap();
 }
 ```
-Notice we're using an external crate once_cell. 
+
 We basically add the timeout when the user clicks the button, and depending on the size of the button we either repeat it or remove it.
