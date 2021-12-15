@@ -16,7 +16,7 @@
     - [Drawing things](https://github.com/fltk-rs/fltk-rs/wiki/drawing)
     - [Styling](https://github.com/fltk-rs/fltk-rs/wiki/styling)
     - [Images](https://github.com/fltk-rs/fltk-rs/wiki/images)
-    - [Group widgets](https://github.com/fltk-rs/fltk-rs/wiki/group_widgets)
+    - [Group widgets](https://github.com/fltk-rs/fltk-rs/wiki/group-widgets)
     - [Menus](https://github.com/fltk-rs/fltk-rs/wiki/menus)
     - [Input & Output](https://github.com/fltk-rs/fltk-rs/wiki/Input-&-Output)
     - [Valuators](https://github.com/fltk-rs/fltk-rs/wiki/valuators)
