@@ -137,3 +137,5 @@ fn main() {
     app.run().unwrap();
 }
 ```
+
+Notice how we open an Offscreen context using offs.begin() then close it with offs.end(). This allows us to call drawing functions inside the Offscreen.
