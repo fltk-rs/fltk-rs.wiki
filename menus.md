@@ -248,3 +248,6 @@ For simple drop down widgets, go with the first method. For an application's men
 Also notice the last call, which uses find_item() to find an item in the menu, and we hence set its label color to red.
 
 ![image](https://user-images.githubusercontent.com/37966791/145727434-d66c6d55-018d-4341-9570-7c2864b5bf29.png)
+
+## System Menu Bar
+On MacOS, you might prefer to use a system menu bar, which typically appears on the top of the screen. For that, you can use a SysMenuBar widget. This has the same api as all widgets implementing MenuExt, and it translates into a normal MenuBar when the app is compiled for other targets than a MacOS.
