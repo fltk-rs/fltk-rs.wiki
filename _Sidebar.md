@@ -2,7 +2,7 @@
     - [Setup](https://github.com/fltk-rs/fltk-rs/wiki/Setup)
     - [Cross Compiling](https://github.com/fltk-rs/fltk-rs/wiki/cross-compiling)
     - [Fluid](https://github.com/fltk-rs/fltk-rs/wiki/fluid)
-    - [The App struct](https://github.com/fltk-rs/fltk-rs/wiki/App-Struct)
+    - [The App struct](https://github.com/fltk-rs/fltk-rs/wiki/The-App-Struct)
     - [Windows](https://github.com/fltk-rs/fltk-rs/wiki/windows)
     - [Widgets](https://github.com/fltk-rs/fltk-rs/wiki/widgets)
     - [Buttons](https://github.com/fltk-rs/fltk-rs/wiki/buttons)
