@@ -18,7 +18,7 @@
     - [Images](https://github.com/fltk-rs/fltk-rs/wiki/images)
     - [Group widgets](https://github.com/fltk-rs/fltk-rs/wiki/group_widgets)
     - [Menus](https://github.com/fltk-rs/fltk-rs/wiki/menus)
-    - [Input & Output](https://github.com/fltk-rs/fltk-rs/wiki/inout_widgets)
+    - [Input & Output](https://github.com/fltk-rs/fltk-rs/wiki/Input-&-Output)
     - [Valuators](https://github.com/fltk-rs/fltk-rs/wiki/valuators)
     - [Text](https://github.com/fltk-rs/fltk-rs/wiki/text)
     - [Browsers](https://github.com/fltk-rs/fltk-rs/wiki/browsers)
