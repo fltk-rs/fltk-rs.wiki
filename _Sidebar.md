@@ -8,7 +8,7 @@
     - [Buttons](https://github.com/fltk-rs/fltk-rs/wiki/buttons)
     - [Labels](https://github.com/fltk-rs/fltk-rs/wiki/labels)
     - [Events](https://github.com/fltk-rs/fltk-rs/wiki/events)
-    - [Drag & Drop](https://github.com/fltk-rs/fltk-rs/wiki/drag-and-drop)
+    - [Drag & Drop](https://github.com/fltk-rs/fltk-rs/wiki/Drag-and-Drop)
     - [State Management](https://github.com/fltk-rs/fltk-rs/wiki/state-management)
     - [Layouts](https://github.com/fltk-rs/fltk-rs/wiki/layouts)
     - [Colors](https://github.com/fltk-rs/fltk-rs/wiki/colors)
