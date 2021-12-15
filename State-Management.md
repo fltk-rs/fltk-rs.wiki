@@ -67,7 +67,7 @@ fn main() {
 
 ## Helper crates
 
-There are 2 crates under the fltk-rs org which offer means of state management:
+The crates ecosystem offers many crates which provide state management. Also there are 2 crates under the fltk-rs org which offer means of architecting your app and managing its state:
 
 - [flemish](https://github.com/fltk-rs/flemish):
 
