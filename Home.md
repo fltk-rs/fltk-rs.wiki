@@ -1,3 +1,7 @@
+# Please check the fltk-rs [book](https://fltk-rs.github.io/fltk-book/)
+
+## The wiki is no longer updated
+
 Welcome to the fltk-rs wiki!
 
 This is a work in progress for written tutorials targeting the fltk crate.
