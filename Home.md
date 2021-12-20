@@ -1,10 +1,10 @@
-# Please check the fltk-rs [book](https://fltk-rs.github.io/fltk-book/)
-
-## The wiki is no longer updated
+# Home
 
 Welcome to the fltk-rs wiki!
 
-This is a work in progress for written tutorials targeting the fltk crate.
+## The wiki is no longer updated
+
+## Please check the fltk-rs [book](https://fltk-rs.github.io/fltk-book/)
 
 FLTK is a cross-platform lightweight gui library.
 The library itself is written in C++98, which is highly-portable. This crate is written in Rust, and uses FFI to call into the FLTK wrapper written in C89 and C++11.
